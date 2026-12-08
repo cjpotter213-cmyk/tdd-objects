@@ -12,6 +12,7 @@
  */
 export function getCohort(student) {
   // TODO
+  return student.cohort;
 }
 
 /**
@@ -31,6 +32,11 @@ export function getCohort(student) {
  */
 export function sortStudents(studentA, studentB) {
   // TODO
+  if (studentA.name === studentB.name) {
+    return studentA;
+  } else if (studentA.name < studentB.name) {
+    return studentA;
+  } else return studentB;
 }
 
 /**
@@ -48,6 +54,11 @@ export function sortStudents(studentA, studentB) {
  */
 export function makeFlag(color, icon) {
   // TODO
+  const flag = {
+    color: color,
+    icon: icon,
+  };
+  return flag;
 }
 
 /**
@@ -64,6 +75,8 @@ export function makeFlag(color, icon) {
  */
 export function increment(count) {
   // TODO
+  count.value++;
+  return count;
 }
 
 /**
@@ -91,6 +104,8 @@ export function increment(count) {
  */
 export function getTaxicabDistance(from, to) {
   // TODO
+  let finalDistance = from.x - to.x + (from.y - to.y);
+  return Math.abs(finalDistance);
 }
 
 /**
@@ -107,6 +122,13 @@ export function getTaxicabDistance(from, to) {
  */
 export function getHerbivores(animals) {
   // TODO
+  const herbivores = [];
+  for (let i = 0; i < animals.length; i++) {
+    if (animals[i].isHerbivore === true) {
+      herbivores.push(animals[i]);
+    }
+  }
+  return herbivores;
 }
 
 /**
@@ -123,6 +145,13 @@ export function getHerbivores(animals) {
  */
 export function getCarnivoreNames(animals) {
   // TODO
+  const carnivoreNames = [];
+  for (let i = 0; i < animals.length; i++) {
+    if (animals[i].isCarnivore) {
+      carnivoreNames.push(animals[i].name);
+    }
+  }
+  return carnivoreNames;
 }
 
 /**
@@ -144,6 +173,12 @@ export function getCarnivoreNames(animals) {
  */
 export function getTotalCost(cart) {
   // TODO
+  let finalTotal = 0;
+
+  for (let i = 0; i < cart.length; i++) {
+    finalTotal = finalTotal + cart[i].quantity * cart[i].price;
+  }
+  return finalTotal;
 }
 
 /**
@@ -164,6 +199,15 @@ export function getTotalCost(cart) {
  */
 export function zip(keys, values) {
   // TODO
+  let mergedZip = {};
+
+  for (let i = 0; i < keys.length && values.length; i++) {
+    const currentKey = keys[i];
+    const currentValue = values[i];
+
+    mergedZip[currentKey] = currentValue;
+  }
+  return mergedZip;
 }
 
 /**
@@ -179,5 +223,15 @@ export function zip(keys, values) {
  * countCharacters("aAa"); // {a: 2, A: 1}
  */
 export function countCharacters(word) {
-  // TODO
+  // TODO\
+  let countedWord = {};
+
+  for (const letter of word) {
+    if (countedWord[letter]) {
+      countedWord[letter]++;
+    } else {
+      countedWord[letter] = 1;
+    }
+  }
+  return countedWord;
 }
